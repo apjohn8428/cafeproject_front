@@ -1,4 +1,3 @@
-// src/App.js
 import React, { useState } from 'react';
 import Header from './components/Header';
 import Home from './components/Home';
@@ -11,15 +10,15 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
 
-  // 현재 활성화된 화면 상태 ('home' | 'board') -> 홈페이지와 게시판을 분리 렌더링
+  // 현재 활성 화면 ('home' | 'board')
   const [activePage, setActivePage] = useState('home');
 
   return (
     <div className="universe-container">
-      {/* 우주 배경 별빛 레이어 */}
+      {/* 별빛 배경 레이어 */}
       <div className="stars"></div>
 
-      {/* 상단 헤더: 페이지 전환(setActivePage)과 로그인/로그아웃 담당 */}
+      {/* Header에 activePage와 setActivePage를 반드시 전달해야 클릭 시 화면이 전환됨 */}
       <Header
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}
@@ -29,7 +28,6 @@ function App() {
         setActivePage={setActivePage}
       />
 
-      {/* 메인 영역: activePage 값에 따라 Home 또는 Board만 단독 출력 */}
       <main className="main-content">
         {activePage === 'home' ? (
           <Home onNavigateBoard={() => setActivePage('board')} />
@@ -38,7 +36,6 @@ function App() {
         )}
       </main>
 
-      {/* 하단 푸터 */}
       <Footer />
     </div>
   );

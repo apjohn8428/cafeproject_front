@@ -2,11 +2,19 @@ import React, { useState } from 'react';
 import api from '../api/axiosInstance';
 import './Header.css';
 
-function Header({ isLoggedIn, setIsLoggedIn, user, setUser, onGoHome }) {
+function Header({
+  isLoggedIn,
+  setIsLoggedIn,
+  user,
+  setUser,
+  activePage,
+  setActivePage,
+}) {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
+  // 로그인 요청 (Spring Boot formLogin 형식: URLSearchParams)
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -30,6 +38,7 @@ function Header({ isLoggedIn, setIsLoggedIn, user, setUser, onGoHome }) {
     }
   };
 
+  // 로그아웃 요청
   const handleLogout = async () => {
     try {
       await api.post('/api/auth/logout');
@@ -43,20 +52,29 @@ function Header({ isLoggedIn, setIsLoggedIn, user, setUser, onGoHome }) {
     }
   };
 
-  // 로고 클릭 시 홈 이동 및 상태 초기화
+  // 1. 좌측 로고 클릭 -> 홈페이지('home')로 이동 및 최상단 스크롤
   const handleLogoClick = (e) => {
     e.preventDefault();
-    if (onGoHome) {
-      onGoHome();
+    if (typeof setActivePage === 'function') {
+      setActivePage('home');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // 2. 우측 '자유 탐사 게시판' 클릭 -> 게시판('board')으로 이동 및 최상단 스크롤
+  const handleBoardNavClick = (e) => {
+    e.preventDefault();
+    if (typeof setActivePage === 'function') {
+      setActivePage('board');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <header className="space-header">
-      {/* 로고 영역 클릭 시 홈페이지 최상단으로 이동 */}
+      {/* 좌측 로고 영역 */}
       <a
-        href="/"
+        href="#home"
         className="logo-area logo-link"
         onClick={handleLogoClick}
         title="안될과학 팬카페 홈으로 이동"
@@ -67,28 +85,50 @@ function Header({ isLoggedIn, setIsLoggedIn, user, setUser, onGoHome }) {
         </h1>
       </a>
 
+      {/* 우측 네비게이션 및 로그인/로그아웃 영역 */}
       <nav className="nav-menu">
         <ul>
-          <li><a href="#board">자유 탐사 게시판</a></li>
-          <li><a href="#video">최신 과학 영상</a></li>
+          <li>
+            <button
+              type="button"
+              className={`nav-link-btn ${activePage === 'home' ? 'active' : ''}`}
+              onClick={handleLogoClick}
+            >
+              홈
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={`nav-link-btn ${activePage === 'board' ? 'active' : ''}`}
+              onClick={handleBoardNavClick}
+            >
+              자유 탐사 게시판
+            </button>
+          </li>
         </ul>
 
         <div className="auth-buttons">
           {isLoggedIn ? (
             <div className="user-info">
               <span className="welcome-text">👨‍🚀 {user} 대원님</span>
-              <button className="btn-space btn-logout" onClick={handleLogout}>
+              <button type="button" className="btn-space btn-logout" onClick={handleLogout}>
                 로그아웃
               </button>
             </div>
           ) : (
-            <button className="btn-space btn-login" onClick={() => setShowLoginModal(true)}>
+            <button
+              type="button"
+              className="btn-space btn-login"
+              onClick={() => setShowLoginModal(true)}
+            >
               탐사선 탑승 (로그인)
             </button>
           )}
         </div>
       </nav>
 
+      {/* 로그인 모달 */}
       {showLoginModal && (
         <div className="modal-backdrop">
           <div className="login-modal">
@@ -109,7 +149,9 @@ function Header({ isLoggedIn, setIsLoggedIn, user, setUser, onGoHome }) {
                 required
               />
               <div className="modal-actions">
-                <button type="submit" className="btn-space btn-submit">로그인</button>
+                <button type="submit" className="btn-space btn-submit">
+                  로그인
+                </button>
                 <button
                   type="button"
                   className="btn-space btn-cancel"
