@@ -1,0 +1,169 @@
+/* 홈페이지 전체 컨테이너 */
+.home-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* 메인 히어로 배너 */
+.home-hero {
+  text-align: center;
+  padding: 48px 28px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.78));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.14);
+}
+
+.home-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.home-title {
+  margin: 0 0 14px 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #f8fafc, #38bdf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-description {
+  max-width: 660px;
+  margin: 0 auto 28px auto;
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.home-description strong {
+  color: #38bdf8;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-btn-primary,
+.home-btn-secondary {
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-btn-primary {
+  background: #38bdf8;
+  color: #090d18;
+  border: 1px solid #38bdf8;
+}
+
+.home-btn-primary:hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.home-btn-secondary {
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+}
+
+.home-btn-secondary:hover {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: #c084fc;
+}
+
+/* 채널 소개 박스 */
+.home-intro {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+
+.home-intro h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.3rem;
+  color: #f8fafc;
+}
+
+.home-intro p {
+  margin: 0 0 10px 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-size: 0.96rem;
+}
+
+.home-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.home-intro strong {
+  color: #7dd3fc;
+}
+
+/* 3열 주제 카드 */
+.home-topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.topic-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 14px;
+  padding: 22px 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+}
+
+.topic-icon {
+  display: inline-block;
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.topic-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.08rem;
+  color: #f8fafc;
+}
+
+.topic-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 1.7rem;
+  }
+
+  .home-topics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,24 @@
+.space-footer {
+  background: rgba(11, 15, 25, 0.9);
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 30px 20px;
+  text-align: center;
+  color: #94a3b8;
+  margin-top: auto; /* 화면 내용이 짧아도 푸터를 바닥에 고정 */
+}
+
+.footer-title {
+  color: #e2e8f0;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: #64748b;
+}
