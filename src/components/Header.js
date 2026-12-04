@@ -117,15 +117,26 @@ function Header({
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              className="btn-space btn-login"
-              onClick={() => setShowLoginModal(true)}
-            >
-              탐사선 탑승 (로그인)
-            </button>
+            <>
+              <button
+                type="button"
+                className="btn-space btn-login"
+                onClick={() => setShowLoginModal(true)}
+              >
+                탐사선 탑승 (로그인)
+              </button>
+              <button
+                type="button"
+                className="btn-space"
+                onClick={() => setActivePage('signup')}
+              >
+                회원가입
+              </button>
+            </>
           )}
         </div>
+
+        
       </nav>
 
       {/* 로그인 모달 */}
